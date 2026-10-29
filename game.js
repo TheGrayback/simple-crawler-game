@@ -12,9 +12,9 @@ const wallTileCenterX = getCenteringOffset(30, 30, 28, 28)[0];
 const wallTileCenterY = getCenteringOffset(30, 30, 28, 28)[1];
 const wallTileCenter = createRect(wallTileCenterX, wallTileCenterY, 28, 28);
 const wallTileBorder = createRect(0, 0, 30, 30);
-wallTileCtx.fillStyle = "red";
+wallTileCtx.fillStyle = "#2baaa6";
 wallTileCtx.fill(wallTileBorder);
-wallTileCtx.fillStyle = "cyan";
+wallTileCtx.fillStyle = "#01f0f9";
 wallTileCtx.fill(wallTileCenter);
 
 const floorTileCanvas = document.createElement("canvas");
@@ -25,9 +25,9 @@ const floorTileCenterX = getCenteringOffset(30, 30, 28, 28)[0];
 const floorTileCenterY = getCenteringOffset(30, 30, 28, 28)[1];
 const floorTileCenter = createRect(floorTileCenterX, floorTileCenterY, 28, 28);
 const floorTileBorder = createRect(0, 0, 30, 30);
-floorTileCtx.fillStyle = "gray";
+floorTileCtx.fillStyle = "#964f1d";
 floorTileCtx.fill(floorTileBorder);
-floorTileCtx.fillStyle = "black";
+floorTileCtx.fillStyle = "#874618";
 floorTileCtx.fill(floorTileCenter);
 
 const playerTileCanvas = document.createElement("canvas");
@@ -38,17 +38,42 @@ const playerTileCenterX = getCenteringOffset(30, 30, 28, 28)[0];
 const playerTileCenterY = getCenteringOffset(30, 30, 28, 28)[1];
 const playerTileCenter = createRect(playerTileCenterX, playerTileCenterY, 28, 28);
 const playerTileBorder = createRect(0, 0, 30, 30);
-playerTileCtx.fillStyle = "white";
+playerTileCtx.fillStyle = "#ffd900";
 playerTileCtx.fill(playerTileBorder);
-playerTileCtx.fillStyle = "yellow";
+playerTileCtx.fillStyle = "#fff700";
 playerTileCtx.fill(playerTileCenter);
+
+const voidTileCanvas = document.createElement("canvas");
+voidTileCanvas.width = 30;
+voidTileCanvas.height = 30;
+const voidTileCtx = voidTileCanvas.getContext("2d");
+const voidTileCenterX = getCenteringOffset(30, 30, 28, 28)[0];
+const voidTileCenterY = getCenteringOffset(30, 30, 28, 28)[1];
+const voidTileCenter = createRect(voidTileCenterX, voidTileCenterY, 28, 28);
+const voidTileBorder = createRect(0, 0, 30, 30);
+voidTileCtx.fillStyle = "#251c76";
+voidTileCtx.fill(voidTileBorder);
+voidTileCtx.fillStyle = "#191352";
+voidTileCtx.fill(voidTileCenter);
 
 let tiles = [];
 let lastMoveTime = 0;
 const moveCooldown = 100;
 
-for (let y = 0; y < 10; y++) {
+for (let y = 0; y < gameCanvas.height / 20; y++) {
     tiles[y] = [];
+    for (let x = 0; x < gameCanvas.width / 20; x++) {
+        let type = "void";
+
+        tiles[y][x] = {
+            posX: x * 30,
+            posY: y * 30,
+            type: type,
+        };
+    }
+}
+
+for (let y = 0; y < 10; y++) {
     for (let x = 0; x < 10; x++) {
         let type = "";
         if (x == 0 || x == 9 || y == 0 || y == 9) {
@@ -74,7 +99,7 @@ let player = {
 tiles[player.posY][player.posX].type = "player";
 
 for (let i = 0; i < 8; i++) {
-    tiles[4][i].type = "wall"
+    tiles[4][i].type = "wall";
 }
 
 console.log(tiles);
@@ -97,7 +122,7 @@ function gameLoop() {
         }
         if (controls.leftPressed) {
             const nextPlayerX = player.posX - speed;
-            if (tiles[player.posY][nextPlayerX].type  !== "wall") {
+            if (tiles[player.posY][nextPlayerX].type !== "wall") {
                 tiles[player.posY][player.posX].type = "floor";
                 player.posX = nextPlayerX;
                 tiles[player.posY][nextPlayerX].type = "player";
@@ -106,7 +131,7 @@ function gameLoop() {
         }
         if (controls.downPressed) {
             const nextPlayerY = player.posY + speed;
-            if (tiles[nextPlayerY][player.posX].type  !== "wall") {
+            if (tiles[nextPlayerY][player.posX].type !== "wall") {
                 tiles[player.posY][player.posX].type = "floor";
                 player.posY = nextPlayerY;
                 tiles[nextPlayerY][player.posX].type = "player";
@@ -115,7 +140,7 @@ function gameLoop() {
         }
         if (controls.upPressed) {
             const nextPlayerY = player.posY - speed;
-            if (tiles[nextPlayerY][player.posX].type  !== "wall") {
+            if (tiles[nextPlayerY][player.posX].type !== "wall") {
                 tiles[player.posY][player.posX].type = "floor";
                 player.posY = nextPlayerY;
                 tiles[nextPlayerY][player.posX].type = "player";
@@ -126,6 +151,9 @@ function gameLoop() {
 
     for (const row of tiles) {
         for (const tile of row) {
+            if (tile.type == "void") {
+                draw(tile, voidTileCanvas, gameCtx);
+            }
             if (tile.type == "wall") {
                 draw(tile, wallTileCanvas, gameCtx);
             }

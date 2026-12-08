@@ -91,7 +91,7 @@ for (let y = 0; y < 10; y++) {
 }
 
 let player = {
-    speed: 1,
+    speed: 2,
     posX: 1,
     posY: 1,
 };
@@ -113,19 +113,43 @@ function gameLoop() {
     if (moveCooldownDelta > moveCooldown) {
         if (controls.rightPressed) {
             const nextPlayerX = player.posX + speed;
-            if (tiles[player.posY][nextPlayerX].type !== "wall") {
+            let targetX = player.posX;
+
+            for (let x = player.posX + 1; x <= nextPlayerX; x++) {
+                if (
+                    x >= tiles[player.posY].length ||
+                    tiles[player.posY][x].type === "wall" ||
+                    tiles[player.posY][x].type === "void"
+                ) {
+                    break;
+                }
+
+                targetX = x;
+            }
+
+            if (targetX !== player.posX) {
                 tiles[player.posY][player.posX].type = "floor";
-                player.posX = nextPlayerX;
-                tiles[player.posY][nextPlayerX].type = "player";
+                player.posX = targetX;
+                tiles[player.posY][player.posX].type = "player";
                 lastMoveTime = now;
             }
         }
         if (controls.leftPressed) {
             const nextPlayerX = player.posX - speed;
-            if (tiles[player.posY][nextPlayerX].type !== "wall") {
+            let targetX = player.posX;
+
+            for (let x = player.posX - 1; x >= nextPlayerX; x--) {
+                if (x < 0 || tiles[player.posY][x].type === "wall" || tiles[player.posY][x].type === "void") {
+                    break;
+                }
+
+                targetX = x;
+            }
+
+            if (targetX !== player.posX) {
                 tiles[player.posY][player.posX].type = "floor";
-                player.posX = nextPlayerX;
-                tiles[player.posY][nextPlayerX].type = "player";
+                player.posX = targetX;
+                tiles[player.posY][player.posX].type = "player";
                 lastMoveTime = now;
             }
         }

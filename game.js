@@ -91,7 +91,7 @@ for (let y = 0; y < 10; y++) {
 }
 
 let player = {
-    speed: 2,
+    speed: 1,
     posX: 1,
     posY: 1,
 };
@@ -155,10 +155,24 @@ function gameLoop() {
         }
         if (controls.downPressed) {
             const nextPlayerY = player.posY + speed;
-            if (tiles[nextPlayerY][player.posX].type !== "wall") {
+            let targetY = player.posY;
+
+            for (let y = player.posY + 1; y <= nextPlayerY; y++) {
+                if (
+                    y >= tiles.length ||
+                    tiles[y][player.posX].type === "wall" ||
+                    tiles[y][player.posX].type === "void"
+                ) {
+                    break;
+                }
+
+                targetY = y;
+            }
+
+            if (targetY !== player.posY) {
                 tiles[player.posY][player.posX].type = "floor";
-                player.posY = nextPlayerY;
-                tiles[nextPlayerY][player.posX].type = "player";
+                player.posY = targetY;
+                tiles[player.posY][player.posX].type = "player";
                 lastMoveTime = now;
             }
         }

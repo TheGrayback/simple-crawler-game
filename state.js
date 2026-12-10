@@ -1,4 +1,5 @@
 import { createRooms, buildWorldTiles } from "./rooms.js";
+import { levelOne } from "./levels.js";
 
 let lastMoveTime = 0;
 const moveCooldown = 100;
@@ -9,7 +10,9 @@ let player = {
     posY: 1,
 };
 
-const rooms = createRooms();
+
+
+const rooms = createRooms(levelOne);
 let tiles = buildWorldTiles(rooms);
 
 // Set player position

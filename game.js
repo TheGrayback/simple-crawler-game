@@ -8,11 +8,6 @@ import { tileCanvases } from "/tiles.js";
 const gameCanvas = document.getElementById("game");
 const gameCtx = gameCanvas.getContext("2d");
 
-// Ensure player starts at correct position
-player.posX = 1;
-player.posY = 1;
-player.speed = 1;
-
 // Start game loop
 // tiles, lastMoveTime, moveCooldown are initialized in state.js
 

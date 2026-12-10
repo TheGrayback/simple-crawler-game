@@ -35,4 +35,8 @@ for (let i = 0; i < 8; i++) {
     tiles[4][i].type = "wall";
 }
 
+export function setLastMoveTime(value) {
+    lastMoveTime = value;
+}
+
 export { tiles, lastMoveTime, moveCooldown, player };

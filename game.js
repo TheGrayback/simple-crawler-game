@@ -1,4 +1,3 @@
-
 import { render } from "/render.js";
 import { update } from "/update.js";
 import controls from "./input.js";

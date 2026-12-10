@@ -1,4 +1,4 @@
-export const ROOM_SIZE = 10;
+export const ROOM_SIZE = 11;
 export const ROOM_STEP = ROOM_SIZE - 1;
 export const ROOM_COLUMNS = 2;
 export const ROOM_ROWS = 2;

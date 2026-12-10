@@ -1,5 +1,6 @@
 import { getCenteringOffset, createRect, draw } from "/utils.js";
 import controls from "./input.js";
+import { tiles, lastMoveTime, moveCooldown, player } from "/state.js";
 
 const gameCanvas = document.getElementById("game");
 const gameCtx = gameCanvas.getContext("2d");
@@ -56,53 +57,13 @@ voidTileCtx.fill(voidTileBorder);
 voidTileCtx.fillStyle = "#191352";
 voidTileCtx.fill(voidTileCenter);
 
-let tiles = [];
-let lastMoveTime = 0;
-const moveCooldown = 100;
+// Ensure player starts at correct position
+player.posX = 1;
+player.posY = 1;
+player.speed = 1;
 
-for (let y = 0; y < gameCanvas.height / 20; y++) {
-    tiles[y] = [];
-    for (let x = 0; x < gameCanvas.width / 20; x++) {
-        let type = "void";
-
-        tiles[y][x] = {
-            posX: x * 30,
-            posY: y * 30,
-            type: type,
-        };
-    }
-}
-
-for (let y = 0; y < 10; y++) {
-    for (let x = 0; x < 10; x++) {
-        let type = "";
-        if (x == 0 || x == 9 || y == 0 || y == 9) {
-            type = "wall";
-        } else {
-            type = "floor";
-        }
-
-        tiles[y][x] = {
-            posX: x * 30,
-            posY: y * 30,
-            type: type,
-        };
-    }
-}
-
-let player = {
-    speed: 1,
-    posX: 1,
-    posY: 1,
-};
-
-tiles[player.posY][player.posX].type = "player";
-
-for (let i = 0; i < 8; i++) {
-    tiles[4][i].type = "wall";
-}
-
-console.log(tiles);
+// Start game loop
+// tiles, lastMoveTime, moveCooldown are initialized in state.js
 
 function gameLoop() {
     let now = performance.now();
